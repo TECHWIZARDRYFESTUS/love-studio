@@ -1,0 +1,1946 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE STUDIO | Romantic Design Platform</title>
+
+<style>
+:root {
+  --pink:#d63370;
+  --dark:#41172d;
+  --light:#fff1f6;
+  --white:#fff;
+  --muted:#927486;
+  --green:#168b52;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family:Segoe UI,Arial,sans-serif;
+  background:#fff6f9;
+  color:var(--dark);
+}
+
+header {
+  background:linear-gradient(120deg,#74143f,#e8437d);
+  color:white;
+  padding:22px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.brand { font-size:25px; font-weight:800; letter-spacing:2px; }
+.brand small { display:block; font-size:10px; letter-spacing:3px; margin-top:4px; }
+
+nav { display:flex; flex-wrap:wrap; gap:8px; }
+
+nav button {
+  background:transparent;
+  color:white;
+  padding:10px 14px;
+}
+
+nav button.active, nav button:hover {
+  background:#ffffff25;
+}
+
+.hero {
+  text-align:center;
+  padding:35px 15px;
+}
+
+.hero h1 { color:#a51d53; font-size:35px; }
+.hero p { color:var(--muted); margin-top:10px; }
+
+main { max-width:1250px; margin:auto; padding:20px; }
+
+.page { display:none; }
+.page.active { display:block; }
+
+.layout {
+  display:grid;
+  grid-template-columns:350px 1fr;
+  gap:22px;
+  align-items:start;
+}
+
+.panel, .preview, .section-card {
+  background:white;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 8px 30px #a51d5310;
+}
+
+h2, h3 { color:#a51d53; }
+.panel h3 { margin-bottom:15px; }
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin:15px 0 7px;
+}
+
+input, textarea, select {
+  width:100%;
+  padding:12px;
+  border:1px solid #efd0dc;
+  border-radius:9px;
+  font:inherit;
+  outline:none;
+  background:white;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color:var(--pink);
+}
+
+textarea { min-height:80px; resize:vertical; }
+
+button {
+  border:0;
+  padding:12px 15px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.2s;
+}
+
+button:hover { opacity:.88; transform:translateY(-1px); }
+
+.primary {
+  background:var(--pink);
+  color:white;
+  width:100%;
+  margin-top:15px;
+}
+
+.whatsapp {
+  background:var(--green);
+  color:white;
+  width:100%;
+  margin-top:10px;
+}
+
+.secondary {
+  background:#ffe5ef;
+  color:#a51d53;
+}
+
+.danger { background:#ffe4e4; color:#a12626; }
+
+.preview { text-align:center; }
+.preview h3 { margin-bottom:15px; }
+
+canvas {
+  display:block;
+  width:100%;
+  max-width:540px;
+  height:auto;
+  margin:auto;
+  border-radius:10px;
+  box-shadow:0 5px 22px #0002;
+}
+
+.small-note {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:12px;
+  line-height:1.6;
+}
+
+.toolbar {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.toolbar button { flex:1; min-width:110px; }
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:18px;
+  margin-top:20px;
+}
+
+.gallery-item {
+  background:white;
+  padding:10px;
+  border-radius:13px;
+  box-shadow:0 4px 15px #0001;
+  overflow:hidden;
+}
+
+.gallery-item img {
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.gallery-item p {
+  font-size:12px;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+
+.gallery-item button { margin:3px 0; width:100%; }
+
+.template-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;
+  margin-top:18px;
+}
+
+.template {
+  border:2px solid #f5d5e1;
+  border-radius:13px;
+  padding:20px;
+  text-align:center;
+  background:#fff8fb;
+  cursor:pointer;
+}
+
+.template.selected { border-color:var(--pink); background:#ffe8f0; }
+
+.template .emoji { font-size:36px; margin-bottom:8px; }
+
+.letter {
+  max-width:600px;
+  margin:30px auto;
+  padding:35px;
+  background:linear-gradient(140deg,#fff0f6,#fff);
+  border:2px solid #f2c0d3;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 8px 30px #a51d5318;
+  animation:appear 1.2s ease;
+}
+
+.letter h2 { margin-bottom:20px; }
+
+.letter p {
+  line-height:1.9;
+  white-space:pre-wrap;
+}
+
+.heart {
+  font-size:48px;
+  animation:heartbeat 1s infinite;
+  margin:15px;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.2); }
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.empty {
+  text-align:center;
+  padding:45px;
+  color:var(--muted);
+  background:white;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+footer {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+@media(max-width:850px) {
+  .layout { grid-template-columns:1fr; }
+  header { justify-content:center; text-align:center; }
+  .hero h1 { font-size:26px; }
+}
+
+@media(max-width:480px) {
+  main { padding:12px; }
+  .panel,.preview { padding:15px; }
+  nav { justify-content:center; }
+}
+
+
+/* DEVELOPER VISION SECTION */
+
+.developer-vision {
+    padding: 65px 20px;
+    margin: 35px auto;
+    max-width: 1150px;
+    border-radius: 22px;
+    text-align: center;
+    background: linear-gradient(135deg, #74143f, #d63370, #f18aaa);
+    color: white;
+    box-shadow: 0 12px 35px #a51d5325;
+}
+
+.developer-vision .vision-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+    opacity: .85;
+}
+
+.developer-vision h2 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.developer-quote {
+    max-width: 800px;
+    min-height: 100px;
+    margin: auto;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.developer-name {
+    margin-top: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.quote-button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    color: #a51d53;
+    background: white;
+    border-radius: 30px;
+}
+
+@media(max-width:600px) {
+    .developer-vision h2 { font-size: 25px; }
+    .developer-quote { font-size: 19px; }
+}
+
+
+/* DEVELOPER BIOGRAPHY PAGE */
+
+.developer-page {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+.developer-hero {
+    background: linear-gradient(135deg,#351021,#8d2452,#df6592);
+    color: white;
+    padding: 65px 30px;
+    border-radius: 25px;
+    text-align: center;
+}
+
+.developer-hero h1 {
+    color: white;
+    font-size: clamp(30px,5vw,52px);
+    margin-bottom: 15px;
+}
+
+.developer-hero p {
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+.developer-photo {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid white;
+    margin-bottom: 25px;
+    background: #ffe1ed;
+}
+
+.developer-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.developer-card {
+    background: white;
+    padding: 28px;
+    border-radius: 17px;
+    box-shadow: 0 7px 25px #0000000d;
+}
+
+.developer-card h2 {
+    color: #b32662;
+    margin-bottom: 16px;
+}
+
+.developer-card p {
+    line-height: 1.9;
+    color: #725568;
+}
+
+.developer-card.full {
+    grid-column: 1/-1;
+}
+
+.developer-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f4e2ea;
+}
+
+.developer-detail strong {
+    color: #a51d53;
+}
+
+.developer-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.developer-skills span {
+    background: #ffe7f0;
+    color: #a51d53;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media(max-width:700px) {
+    .developer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .developer-card.full {
+        grid-column: auto;
+    }
+
+    .developer-detail {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+
+/* ==========================================
+   LOVE STUDIO - DEVELOPER PROFILE
+   Founder: Mwaba
+========================================== */
+
+.developer-page {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 20px;
+    color: #41172d;
+}
+
+.dev-hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 75px 25px;
+    border-radius: 25px;
+    color: white;
+    background: linear-gradient(135deg, #351021, #791b48, #d63370);
+    box-shadow: 0 15px 45px rgba(130, 25, 75, .18);
+}
+
+.dev-hero::before,
+.dev-hero::after {
+    content: "♡";
+    position: absolute;
+    color: rgba(255,255,255,.08);
+    font-size: 220px;
+    pointer-events: none;
+}
+
+.dev-hero::before {
+    top: -75px;
+    left: -40px;
+}
+
+.dev-hero::after {
+    bottom: -100px;
+    right: -30px;
+}
+
+.dev-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.dev-avatar {
+    width: 175px;
+    height: 175px;
+    border: 6px solid rgba(255,255,255,.9);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+    background: linear-gradient(135deg,#ffe2ed,#d98aaa);
+    color: #74143f;
+    font-family: Georgia,serif;
+    font-size: 85px;
+    font-weight: bold;
+    box-shadow: 0 10px 30px #0003;
+    overflow: hidden;
+}
+
+.dev-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dev-upload {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    border-radius: 25px;
+    color: #74143f;
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.dev-upload input {
+    display: none;
+}
+
+.dev-badge {
+    display: inline-block;
+    padding: 9px 17px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.dev-hero h1 {
+    font-family: Georgia,serif;
+    color: white;
+    font-size: clamp(38px,7vw,65px);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.dev-hero h3 {
+    color: #ffdae8;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.dev-hero p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.9;
+    color: #ffe9f0;
+}
+
+.dev-section-heading {
+    margin: 40px 0 20px;
+    text-align: center;
+}
+
+.dev-section-heading h2 {
+    font-family: Georgia,serif;
+    font-size: 30px;
+    color: #a51d53;
+}
+
+.dev-section-heading p {
+    color: #927486;
+    margin-top: 9px;
+    line-height: 1.7;
+}
+
+.dev-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.dev-card {
+    background: white;
+    padding: 27px;
+    border-radius: 17px;
+    box-shadow: 0 6px 25px rgba(100,30,60,.07);
+    border: 1px solid #f8e5ed;
+}
+
+.dev-card h3 {
+    color: #a51d53;
+    font-size: 19px;
+    margin-bottom: 17px;
+}
+
+.dev-card p {
+    color: #725568;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.dev-card.full {
+    grid-column: 1 / -1;
+}
+
+.dev-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f4e5ec;
+    font-size: 14px;
+}
+
+.dev-info-row:last-child {
+    border-bottom: none;
+}
+
+.dev-info-row strong {
+    color: #a51d53;
+}
+
+.dev-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dev-skill {
+    background: #fff0f5;
+    color: #a51d53;
+    border: 1px solid #f5cfdd;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.dev-highlight {
+    background: linear-gradient(135deg,#fff0f5,#fff);
+    border-left: 5px solid #d63370;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.dev-highlight p {
+    font-family: Georgia,serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #74143f;
+}
+
+.dev-signature {
+    margin-top: 18px;
+    color: #a51d53;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.dev-footer {
+    margin-top: 30px;
+    padding: 35px 20px;
+    text-align: center;
+    background: #41172d;
+    color: white;
+    border-radius: 18px;
+}
+
+.dev-footer h2 {
+    color: #ffd8e6;
+    font-family: Georgia,serif;
+    margin-bottom: 12px;
+}
+
+.dev-footer p {
+    color: #f5dce7;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media(max-width:700px) {
+    .dev-profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dev-card.full {
+        grid-column: auto;
+    }
+
+    .dev-hero {
+        padding: 50px 18px;
+    }
+
+    .dev-avatar {
+        width: 140px;
+        height: 140px;
+    }
+
+    .dev-info-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .dev-highlight p {
+        font-size: 18px;
+    }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    ♡ LOVE STUDIO
+    <small>YOUR PERSONAL ROMANTIC DESIGN SPACE</small>
+  </div>
+
+  <nav>
+    <button class="active" data-page="editor">Designer</button>
+    <button data-page="gallery">My Gallery</button>
+    <button data-page="templates">Templates</button>
+    <button data-page="letter">Love Letter</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Create Memories That Last Forever ❤️</h1>
+  <p>Design beautiful couple pictures and share your love on WhatsApp.</p>
+</section>
+
+<main>
+
+<!-- EDITOR -->
+<section class="page active" id="editor">
+<div class="layout">
+
+<div class="panel">
+  <h3>✨ Romantic Photo Designer</h3>
+
+  <label>Upload Couple Photos</label>
+  <input type="file" id="photos" accept="image/*" multiple>
+
+  <label>Select Photo</label>
+  <select id="selectedPhoto">
+    <option value="">Upload photos first</option>
+  </select>
+
+  <label>Your Name</label>
+  <input id="yourName" placeholder="Your name">
+
+  <label>Your Lover's Name</label>
+  <input id="loverName" placeholder="Your lover's name">
+
+  <label>Love Message</label>
+  <textarea id="message">You are my happiness, my favourite person and my forever. ❤️</textarea>
+
+  <label>Design Template</label>
+  <select id="template">
+    <option value="romantic">Romantic Love</option>
+    <option value="anniversary">Anniversary</option>
+    <option value="wedding">Wedding Memories</option>
+    <option value="birthday">Birthday Love</option>
+    <option value="polaroid">Polaroid Memories</option>
+  </select>
+
+  <label>Background</label>
+  <select id="background">
+    <option value="pink">Romantic Pink</option>
+    <option value="red">Passionate Red</option>
+    <option value="gold">Luxury Gold</option>
+    <option value="purple">Dreamy Purple</option>
+    <option value="white">Elegant White</option>
+  </select>
+
+  <label>Photo Filter</label>
+  <select id="filter">
+    <option value="none">Original</option>
+    <option value="warm">Warm</option>
+    <option value="vintage">Vintage</option>
+    <option value="bw">Black & White</option>
+    <option value="bright">Bright</option>
+    <option value="soft">Soft</option>
+  </select>
+
+  <label>Brightness</label>
+  <input type="range" id="brightness" min="50" max="160" value="100">
+
+  <label>Decoration</label>
+  <select id="decoration">
+    <option value="hearts">❤️ Hearts</option>
+    <option value="roses">🌹 Roses</option>
+    <option value="stars">✨ Stars</option>
+    <option value="none">None</option>
+  </select>
+
+  <button class="primary" id="create">CREATE MY DESIGN ❤️</button>
+  <button class="secondary" id="save">SAVE TO MY GALLERY</button>
+  <button class="whatsapp" id="share">SHARE ON WHATSAPP ↗</button>
+  <button class="secondary" id="download">DOWNLOAD PHOTO ↓</button>
+
+  <p class="small-note">
+    Tip: Use a portrait photo for the best result. Your designs are saved
+    in this browser on this device.
+  </p>
+</div>
+
+<div class="preview">
+  <h3>Your Design Preview</h3>
+  <canvas id="canvas" width="1080" height="1350"></canvas>
+  <p class="small-note">Your finished romantic picture will appear here.</p>
+  <div class="toolbar">
+    <button class="secondary" id="reset">RESET DESIGN</button>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- GALLERY -->
+<section class="page" id="gallery">
+  <div class="section-card">
+    <h2>♡ My Private Memories</h2>
+    <p class="small-note">Your saved designs appear here on this browser.</p>
+    <button class="danger" id="clearGallery" style="margin-top:15px">
+      CLEAR ALL SAVED DESIGNS
+    </button>
+    <div class="gallery" id="galleryList"></div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="page" id="templates">
+  <div class="section-card">
+    <h2>Choose Your Romantic Template</h2>
+    <p class="small-note">Select a design to use in your photo editor.</p>
+
+    <div class="template-grid">
+      <div class="template selected" data-template="romantic">
+        <div class="emoji">❤️</div>
+        <h3>Romantic Love</h3>
+        <p class="small-note">For everyday love memories</p>
+      </div>
+
+      <div class="template" data-template="anniversary">
+        <div class="emoji">💍</div>
+        <h3>Anniversary</h3>
+        <p class="small-note">Celebrate your special day</p>
+      </div>
+
+      <div class="template" data-template="wedding">
+        <div class="emoji">💒</div>
+        <h3>Wedding</h3>
+        <p class="small-note">Celebrate your union</p>
+      </div>
+
+      <div class="template" data-template="birthday">
+        <div class="emoji">🎂</div>
+        <h3>Birthday Love</h3>
+        <p class="small-note">A special birthday surprise</p>
+      </div>
+
+      <div class="template" data-template="polaroid">
+        <div class="emoji">📸</div>
+        <h3>Polaroid</h3>
+        <p class="small-note">Beautiful memory style</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="page" id="letter">
+  <div class="section-card">
+    <h2>💌 Create an Animated Love Letter</h2>
+
+    <label>To My Special Person</label>
+    <input id="letterName" placeholder="Enter lover's name">
+
+    <label>Your Love Letter</label>
+    <textarea id="letterMessage">Every moment with you is special. You make my world brighter and my heart happier. I am grateful to have you in my life. I love you! ❤️</textarea>
+
+    <button class="primary" id="makeLetter">OPEN MY LOVE LETTER 💌</button>
+
+    <div class="letter" id="letterPreview">
+      <div class="heart">❤️</div>
+      <h2>My Dearest Love</h2>
+      <p>Your beautiful love letter will appear here.</p>
+      <div class="heart">💕</div>
+      <p>Forever Yours</p>
+    </div>
+
+    <button class="whatsapp" id="shareLetter">SHARE LOVE LETTER ON WHATSAPP</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+
+<!-- ======================================
+     LOVE STUDIO DEVELOPER PROFILE
+     DEVELOPER: MWABA
+====================================== -->
+
+<section class="page" id="developer">
+
+<div class="developer-page">
+
+    <!-- DEVELOPER HERO -->
+    <div class="dev-hero">
+
+        <div class="dev-hero-content">
+
+            <div class="dev-badge">
+                FOUNDER & CREATOR OF LOVE STUDIO
+            </div>
+
+            <div class="dev-avatar" id="devAvatar">
+                M
+            </div>
+
+            <label class="dev-upload">
+                📷 Upload Profile Photograph
+                <input
+                    type="file"
+                    id="devPhotoUpload"
+                    accept="image/*"
+                >
+            </label>
+
+            <h1>MWABA</h1>
+
+            <h3>ICT Student & Aspiring Software Developer</h3>
+
+            <p>
+                A passionate technology enthusiast interested
+                in software development, innovation and building
+                useful digital solutions.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- PERSONAL INFORMATION -->
+    <div class="dev-section-heading">
+        <h2>About The Developer</h2>
+        <p>
+            Discover the person, passion and purpose behind
+            LOVE STUDIO.
+        </p>
+    </div>
+
+    <div class="dev-profile-grid">
+
+        <div class="dev-card">
+            <h3>👤 Personal Information</h3>
+
+            <div class="dev-info-row">
+                <strong>Full Name</strong>
+                <span>Mwaba</span>
+            </div>
+
+            <div class="dev-info-row">
+                <strong>Date of Birth</strong>
+                <span>Not provided</span>
+            </div>
+
+            <div class="dev-info-row">
+                <strong>Nationality</strong>
+                <span>Zambian</span>
+            </div>
+
+            <div class="dev-info-row">
+                <strong>Profession</strong>
+                <span>ICT Student & Aspiring Software Developer</span>
+            </div>
+
+            <div class="dev-info-row">
+                <strong>Platform</strong>
+                <span>LOVE STUDIO</span>
+            </div>
+        </div>
+
+        <div class="dev-card">
+            <h3>💻 My Biography</h3>
+
+            <p>
+                I am Mwaba, a passionate technology enthusiast
+                with an interest in software development,
+                innovation and digital transformation.
+
+                <br><br>
+
+                I enjoy exploring technology and developing
+                useful digital solutions. My interest is to
+                combine creativity and technical knowledge
+                to build applications that solve problems
+                and create meaningful experiences.
+            </p>
+        </div>
+
+        <!-- BACKGROUND -->
+        <div class="dev-card full">
+            <h3>📖 My Background & Journey</h3>
+
+            <p>
+                My journey in technology is driven by curiosity,
+                learning and the desire to create something
+                meaningful.
+
+                As an ICT student and aspiring software developer,
+                I continue to develop my technical knowledge,
+                explore programming and understand how digital
+                systems can improve people's lives.
+
+                <br><br>
+
+                Every project is an opportunity to learn,
+                improve my abilities and move closer to my
+                ambitions as a software developer.
+            </p>
+        </div>
+
+        <!-- MISSION -->
+        <div class="dev-card">
+            <h3>🎯 My Mission</h3>
+
+            <p>
+                To use technology and creativity to build
+                meaningful solutions that improve people's
+                lives.
+
+                I believe that technology should not only
+                solve problems but also create positive
+                experiences and opportunities.
+            </p>
+        </div>
+
+        <!-- VISION -->
+        <div class="dev-card">
+            <h3>🚀 My Future Vision</h3>
+
+            <p>
+                To become a successful software developer
+                and entrepreneur, creating innovative
+                digital platforms for the future.
+
+                My ambition is to build technology solutions
+                that create opportunities, inspire innovation
+                and make a positive difference in society.
+            </p>
+        </div>
+
+        <!-- TECHNICAL SKILLS -->
+        <div class="dev-card full">
+            <h3>⚡ Technical Skills & Interests</h3>
+
+            <p style="margin-bottom:18px">
+                Technologies and areas I am developing
+                my knowledge and expertise in:
+            </p>
+
+            <div class="dev-skills">
+                <span class="dev-skill">HTML</span>
+                <span class="dev-skill">CSS</span>
+                <span class="dev-skill">JavaScript</span>
+                <span class="dev-skill">Python</span>
+                <span class="dev-skill">Web Development</span>
+                <span class="dev-skill">Database Management</span>
+            </div>
+        </div>
+
+        <!-- PROJECT -->
+        <div class="dev-card full">
+            <h3>❤️ About LOVE STUDIO</h3>
+
+            <p>
+                LOVE STUDIO is a creative digital platform
+                developed to help people transform their
+                favourite photographs into beautiful
+                romantic memories.
+
+                <br><br>
+
+                The platform combines creativity, technology
+                and personal expression through romantic
+                photo designs, digital love letters,
+                photo galleries and WhatsApp sharing.
+
+                <br><br>
+
+                My goal is to make it easier for people
+                to celebrate their relationships and
+                preserve special moments.
+            </p>
+        </div>
+
+        <!-- DEVELOPER PHILOSOPHY -->
+        <div class="dev-card full">
+            <h3>✨ My Developer Philosophy</h3>
+
+            <div class="dev-highlight">
+                <p>
+                    "My journey is just beginning.
+                    I am building today what I dream
+                    of becoming tomorrow."
+                </p>
+
+                <div class="dev-signature">
+                    — MWABA
+                </div>
+            </div>
+        </div>
+
+        <!-- FUTURE AMBITIONS -->
+        <div class="dev-card full">
+            <h3>🌍 My Ambitions For The Future</h3>
+
+            <p>
+                My future is built on continuous learning,
+                discipline, creativity and innovation.
+
+                I aspire to:
+
+                <br><br>
+
+                • Become a highly skilled software developer.
+                <br>
+                • Develop innovative web and mobile applications.
+                <br>
+                • Build successful technology businesses.
+                <br>
+                • Create digital solutions that solve real-world problems.
+                <br>
+                • Inspire other young people to explore technology.
+                <br>
+                • Continue learning and growing professionally.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- DEVELOPER FOOTER -->
+    <div class="dev-footer">
+
+        <h2>The Journey Is Just Beginning ❤️</h2>
+
+        <p>
+            Created with passion, creativity and a vision
+            for a better digital future.
+        </p>
+
+        <p style="margin-top:15px">
+            LOVE STUDIO © 2026
+            <br>
+            Founded & Developed by Mwaba
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+
+
+<section class="developer-vision">
+
+    <div class="vision-label">
+        THE MIND BEHIND LOVE STUDIO
+    </div>
+
+    <h2>My Vision. My Passion. My Future. ❤️</h2>
+
+    <div class="developer-quote" id="developerQuote">
+        "I am not just building a photo editor;
+        I am building a home for memories,
+        love and creativity."
+    </div>
+
+    <div class="developer-name">
+        — THE DEVELOPER OF LOVE STUDIO
+    </div>
+
+    <button class="quote-button" onclick="nextDeveloperQuote()">
+        Discover My Next Vision ✨
+
+<section class="page" id="developer">
+    <nav><button data-page="developer">Developer Profile</button></nav>
+
+<div class="developer-page">
+
+    <div class="developer-hero">
+
+        <img id="developerImage"
+             class="developer-photo"
+             src="https://placehold.co/400x400/f8dce8/9e174b?text=Developer"
+             alt="Developer profile">
+
+        <h1 id="displayDeveloperName">FESTUS MWABA MWAMBA CHISEBA</h1>
+
+        <h3 style="color:#ffe1ed">
+            Founder & Creator of LOVE STUDIO
+        </h3>
+
+        <p id="displayDeveloperDescription">
+            A passionate creator with a vision to use
+            technology and creativity to make meaningful
+            digital experiences.
+        </p>
+
+    </div>
+    <nav>
+    <button class="active" data-page="editor">Designer</button>
+    <button data-page="gallery">My Gallery</button>
+    <button data-page="templates">Templates</button>
+    <button data-page="letter">Love Letter</button>
+</nav>
+    
+
+    <div class="developer-grid">
+
+        <div class="developer-card">
+            <h2>Personal Information</h2>
+
+            <div class="developer-detail">
+                <strong>FESTUS MWABA MWAMBA CHISEBA</strong>
+                <span id="displayFullName">FESTUS MWABA MWAMBA CHISEBA</span>
+            </div>
+
+            <div class="developer-detail">
+                <strong>21 /10/ 2005</strong>
+                <span id="displayDOB">21 /10/ 2005</span>
+            </div>
+
+            <div class="developer-detail">
+                <strong>zambia</strong>
+                <span id="displayNationality">zambia</span>
+            </div>
+
+            <div class="developer-detail">
+                <div class="dev-professions">
+  <h3>Professional Titles</h3>
+
+  <p>ICT Student | Aspiring Software Developer | Web Designer</p>
+
+  <ol>
+    <li>Software Developer & Technology Entrepreneur</li>
+    <li>Web Developer & Digital Innovator</li>
+    <li>ICT Student & Creative Technologist</li>
+    <li>Founder & Developer of LOVE STUDIO</li>
+    <li>Aspiring Full-Stack Developer</li>
+    <li>Software Developer | UI/UX Designer</li>
+  </ol>
+</div>
+                <span id="displayProfession"></span>
+            </div>
+        </div>
+
+        <div class="developer-card">
+            <h2>About The Developer</h2>
+            <p id="displayAbout">
+                # ABOUT THE DEVELOPER – MWABA
+
+Mwaba is a Zambian ICT student, aspiring software developer, web designer, and technology enthusiast with a strong passion for innovation and digital transformation. He is dedicated to developing modern, creative, and user-friendly digital solutions that address real-world challenges and make technology more accessible.
+
+His interest in technology goes beyond writing code. He enjoys transforming ideas into practical applications, designing attractive user interfaces, developing websites, managing databases, and exploring new technologies that improve the way people interact with digital platforms.
+
+As an aspiring software developer, Mwaba continues to develop his technical knowledge and practical skills in HTML, CSS, JavaScript, Python, web development, and database management. He believes that continuous learning, creativity, discipline, and determination are essential qualities for becoming a successful technology professional.
+
+He is the founder and developer of **LOVE STUDIO, a creative digital platform designed to help people transform their photographs into beautiful memories through romantic designs, personalized messages, wedding templates, anniversary creations, and digital photo editing.
+
+His ambition is to grow into a successful software developer and technology entrepreneur, building innovative applications and digital platforms that create meaningful experiences and contribute to the advancement of technology.
+
+**His philosophy is simple:**
+
+"Great technology begins with an idea, grows through creativity, and becomes meaningful when it makes a difference in people's lives."
+
+**MWABA – Building Today, Innovating for Tomorrow.**
+            </p>
+        </div>
+
+        <div class="developer-card full">
+            <h2>My Background & Journey</h2>
+            <p id="displayBackground">
+            # MY JOURNEY, EDUCATION & EXPERIENCES
+
+## 1. My Journey
+
+My journey into the world of technology began with curiosity, creativity, and a desire to understand how digital solutions are developed. Over time, my interest grew into a passion for software development, web design, and technological innovation.
+
+As I continue my journey as an ICT student and aspiring software developer, I challenge myself to learn new skills, explore different technologies, solve problems, and transform ideas into practical digital solutions.
+
+I believe every project is an opportunity to learn, improve, and move closer to my dreams. LOVE STUDIO is one of the projects through which I demonstrate my creativity, technical abilities, and commitment to building meaningful digital experiences.
+
+## 2. My Education
+
+My educational journey is focused on Information and Communication Technology (ICT), with an interest in software development, computer systems, databases, and modern web technologies.
+
+Through my studies and personal learning, I continue to develop knowledge in:
+
+- Information and Communication Technology
+- Database Management Systems
+- Web Development
+- Programming and Software Development
+- Computer Applications and Digital Technology
+- System Design and Problem-Solving
+
+My goal is to continue expanding my knowledge and apply what I learn to real-world technology projects.
+
+## 3. My Technical Experience
+
+I am continuously building practical experience through personal projects, programming exercises, and hands-on development.
+
+My areas of practical interest include:
+
+- **HTML:** Creating structured and accessible web pages.
+- **CSS:** Designing attractive, responsive, and professional interfaces.
+- **JavaScript:** Adding interactive features and dynamic functionality.
+- **Python:** Learning programming concepts and developing applications.
+- **Database Management:** Working with data organization and database systems.
+- **Web Application Development:** Turning ideas into functional digital platforms.
+- **Deployment:** Learning to publish and maintain web applications online.
+
+## 4. My Projects and Practical Learning
+
+I believe practical projects are an important part of becoming a skilled developer. Some of my development work includes:
+
+**LOVE STUDIO** – A creative platform for designing romantic photographs, personalized messages, wedding memories, and anniversary creations.
+
+**MWABA DIGITAL VAULT** – A professional digital repository concept for organizing and managing projects, source code, and documents.
+
+**ZAMSAFE** – A workplace safety and digital safety-management application concept.
+
+These projects represent my commitment to learning through practical development and creating solutions with real-world value.
+
+## 5. My Future Goals
+
+My ambition is to become a successful software developer, full-stack developer, and technology entrepreneur. I want to strengthen my programming abilities, gain professional experience, work on meaningful projects, and develop innovative digital platforms.
+
+I understand that success in technology requires patience, continuous learning, teamwork, and determination. Every experience is a stepping stone toward becoming the professional I aspire to be.
+
+**My journey is still in progress, and my greatest achievements are yet to come.**
+
+*Building today. Learning every day. Innovating for tomorrow.*
+            </p>
+        </div>
+
+        <div class="developer-card">
+            <h2>My Mission</h2>
+            <p id="displayMission">
+                To create meaningful digital solutions
+                that bring people closer together.
+            </p>
+        </div>
+
+        <div class="developer-card">
+            <h2>My Future Vision</h2>
+            <p id="displayVision">
+                To become an innovative technology creator
+                and build platforms that make a difference.
+            </p>
+        </div>
+
+        <div class="developer-card full">
+            <h2>Skills & Expertise</h2>
+            <div class="developer-skills" id="displaySkills">
+                <span>Web Development</span>
+                <span>Technology</span>
+                <span>Creativity</span>
+                <span>Innovation</span>
+            </div>
+        </div>
+
+        <div class="developer-card full">
+            <h2>Words That Define My Journey ❤️</h2>
+            <p id="displayDeveloperQuote">
+                "I believe that every great achievement
+                begins with a dream, determination and
+                the courage to take the first step."
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+    </button>
+
+</section>
+
+  LOVE STUDIO © 2026 | Created With ❤️
+</footer>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let photos = [];
+let currentDesign = "";
+let savedDesigns = [];
+
+const themes = {
+  pink: ["#ffe1ed","#a51d53"],
+  red: ["#ffe0e0","#a0002c"],
+  gold: ["#fff0c9","#94651d"],
+  purple: ["#eee0ff","#7139a4"],
+  white: ["#ffffff","#a51d53"]
+};
+
+const filters = {
+  none: "none",
+  warm: "sepia(20%) saturate(120%)",
+  vintage: "sepia(65%) contrast(90%)",
+  bw: "grayscale(100%)",
+  bright: "saturate(130%)",
+  soft: "brightness(108%) saturate(85%)"
+};
+
+function getPhoto() {
+  const index = Number(document.getElementById("selectedPhoto").value);
+  return photos[index] || null;
+}
+
+function wrapText(text, maxWidth, lineHeight, y) {
+  const words = text.split(/\s+/);
+  let line = "";
+
+  for (const word of words) {
+    const test = line + word + " ";
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, 540, y);
+      line = word + " ";
+      y += lineHeight;
+    } else {
+      line = test;
+    }
+  }
+
+  if (line) ctx.fillText(line, 540, y);
+}
+
+function drawDesign() {
+  const theme = document.getElementById("background").value;
+  const template = document.getElementById("template").value;
+  const decoration = document.getElementById("decoration").value;
+  const filter = document.getElementById("filter").value;
+  const brightness = document.getElementById("brightness").value;
+
+  const [bg, accent] = themes[theme];
+
+  const yourName = document.getElementById("yourName").value || "My Love";
+  const loverName = document.getElementById("loverName").value || "Forever";
+  const message = document.getElementById("message").value;
+
+  ctx.clearRect(0,0,1080,1350);
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,1080,1350);
+
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 12;
+  ctx.strokeRect(35,35,1010,1280);
+
+  ctx.textAlign = "center";
+
+  const titles = {
+    romantic:"OUR LOVE STORY",
+    anniversary:"HAPPY ANNIVERSARY",
+    wedding:"OUR BEAUTIFUL UNION",
+    birthday:"HAPPY BIRTHDAY, MY LOVE",
+    polaroid:"OUR SPECIAL MEMORIES"
+  };
+
+  ctx.fillStyle = accent;
+  ctx.font = "bold 57px Georgia";
+  ctx.fillText(titles[template],540,135);
+
+  const img = getPhoto();
+  const x=100, y=210, w=880, h=650;
+
+  ctx.fillStyle = "white";
+  ctx.fillRect(x-16,y-16,w+32,h+32);
+
+  if(img) {
+    const scale = Math.max(w/img.width,h/img.height);
+    const sw = img.width*scale;
+    const sh = img.height*scale;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x,y,w,h);
+    ctx.clip();
+
+    ctx.filter = `${filters[filter]} brightness(${brightness}%)`;
+
+    ctx.drawImage(
+      img,
+      (1080-sw)/2,
+      y+(h-sh)/2,
+      sw,
+      sh
+    );
+
+    ctx.restore();
+    ctx.filter = "none";
+  } else {
+    ctx.fillStyle="#f5cada";
+    ctx.fillRect(x,y,w,h);
+    ctx.fillStyle=accent;
+    ctx.font="100px Georgia";
+    ctx.fillText("♡",540,520);
+    ctx.font="35px Georgia";
+    ctx.fillText("UPLOAD YOUR COUPLE PHOTO",540,590);
+  }
+
+  ctx.fillStyle=accent;
+  ctx.font="65px Arial";
+
+  const symbol = {
+    hearts:"♥",
+    roses:"🌹",
+    stars:"✦",
+    none:""
+  }[decoration];
+
+  if(symbol) {
+    ctx.fillText(symbol,75,210);
+    ctx.fillText(symbol,1005,210);
+    ctx.fillText(symbol,75,920);
+    ctx.fillText(symbol,1005,920);
+  }
+
+  ctx.font="bold 65px Georgia";
+  ctx.fillText(yourName+" ❤️ "+loverName,540,1010);
+
+  ctx.fillStyle="#50303e";
+  ctx.font="34px Georgia";
+  wrapText(message,850,48,1080);
+
+  ctx.fillStyle=accent;
+  ctx.font="italic 38px Georgia";
+  ctx.fillText("Together Forever ♥",540,1265);
+
+  currentDesign = canvas.toDataURL("image/png");
+}
+
+function downloadDesign() {
+  drawDesign();
+  const link=document.createElement("a");
+  link.download="LOVE-STUDIO-DESIGN.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+}
+
+function saveDesign() {
+  drawDesign();
+
+  const design = {
+    id:Date.now(),
+    name:(document.getElementById("yourName").value || "My Love")
+      +" & "+
+      (document.getElementById("loverName").value || "Forever"),
+    image:canvas.toDataURL("image/jpeg",0.8),
+    date:new Date().toLocaleDateString()
+  };
+
+  try {
+    savedDesigns.unshift(design);
+
+    if(savedDesigns.length>15) savedDesigns.pop();
+
+    localStorage.setItem("loveStudioGallery",JSON.stringify(savedDesigns));
+    renderGallery();
+    alert("Your design has been saved to your gallery! ❤️");
+  } catch(error) {
+    savedDesigns.shift();
+    alert("Browser storage is full. Download your design and remove some old gallery items.");
+  }
+}
+
+function renderGallery() {
+  const list=document.getElementById("galleryList");
+  list.innerHTML="";
+
+  if(!savedDesigns.length) {
+    list.innerHTML='<div class="empty">❤️ No saved memories yet. Create your first design!</div>';
+    return;
+  }
+
+  savedDesigns.forEach(item=>{
+    const div=document.createElement("div");
+    div.className="gallery-item";
+
+    const img=document.createElement("img");
+    img.src=item.image;
+    img.alt="Saved romantic design";
+
+    const title=document.createElement("p");
+    title.textContent=item.name+" · "+item.date;
+
+    const download=document.createElement("button");
+    download.className="secondary";
+    download.textContent="Download";
+    download.onclick=()=>{
+      const a=document.createElement("a");
+      a.href=item.image;
+      a.download="LOVE-MEMORY.png";
+      a.click();
+    };
+
+    const share=document.createElement("button");
+    share.className="whatsapp";
+    share.textContent="Share";
+    share.onclick=()=>shareImage(item.image,item.name);
+
+    const remove=document.createElement("button");
+    remove.className="danger";
+    remove.textContent="Delete";
+    remove.onclick=()=>{
+      savedDesigns=savedDesigns.filter(x=>x.id!==item.id);
+      localStorage.setItem("loveStudioGallery",JSON.stringify(savedDesigns));
+      renderGallery();
+    };
+
+    div.append(img,title,download,share,remove);
+    list.appendChild(div);
+  });
+}
+
+async function shareImage(data,name) {
+  try {
+    const response=await fetch(data);
+    const blob=await response.blob();
+    const file=new File([blob],"love-studio.png",{type:"image/png"});
+
+    if(navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({
+        files:[file],
+        title:"A Special Memory ❤️",
+        text:"A beautiful memory made with LOVE STUDIO ❤️"
+      });
+      return;
+    }
+  } catch(error) {
+    if(error.name==="AbortError") return;
+  }
+
+  const a=document.createElement("a");
+  a.href=data;
+  a.download="LOVE-STUDIO.png";
+  a.click();
+
+  window.open(
+    "https://wa.me/?text="+encodeURIComponent(
+      "I made something special for you ❤️ "+name+
+      ". Please find the downloaded photo and attach it here."
+    ),
+    "_blank"
+  );
+
+  alert("Your picture has been downloaded. Attach it in WhatsApp to send it.");
+}
+
+document.getElementById("photos").addEventListener("change",async e=>{
+  const files=Array.from(e.target.files);
+  const select=document.getElementById("selectedPhoto");
+
+  photos=[];
+  select.innerHTML="";
+
+  for(const file of files) {
+    if(!file.type.startsWith("image/")) continue;
+
+    try {
+      const url=URL.createObjectURL(file);
+      const img=new Image();
+
+      await new Promise((resolve,reject)=>{
+        img.onload=resolve;
+        img.onerror=reject;
+        img.src=url;
+      });
+
+      photos.push(img);
+
+      const option=document.createElement("option");
+      option.value=photos.length-1;
+      option.textContent=file.name;
+      select.appendChild(option);
+
+    } catch(error) {
+      console.error("Unable to load image",error);
+    }
+  }
+
+  drawDesign();
+});
+
+document.getElementById("create").onclick=drawDesign;
+document.getElementById("save").onclick=saveDesign;
+document.getElementById("download").onclick=downloadDesign;
+
+document.getElementById("share").onclick=()=>{
+  drawDesign();
+  shareImage(canvas.toDataURL("image/png"),"My Love");
+};
+
+document.getElementById("selectedPhoto").onchange=drawDesign;
+document.getElementById("template").onchange=drawDesign;
+document.getElementById("background").onchange=drawDesign;
+document.getElementById("filter").onchange=drawDesign;
+document.getElementById("decoration").onchange=drawDesign;
+document.getElementById("brightness").oninput=drawDesign;
+
+document.getElementById("reset").onclick=()=>{
+  document.getElementById("yourName").value="";
+  document.getElementById("loverName").value="";
+  document.getElementById("message").value=
+    "You are my happiness, my favourite person and my forever. ❤️";
+  document.getElementById("template").value="romantic";
+  document.getElementById("background").value="pink";
+  document.getElementById("filter").value="none";
+  document.getElementById("brightness").value=100;
+  document.getElementById("decoration").value="hearts";
+  drawDesign();
+};
+
+// Template selection
+document.querySelectorAll(".template").forEach(card=>{
+  card.onclick=()=>{
+    document.getElementById("template").value=card.dataset.template;
+    document.querySelectorAll(".template").forEach(c=>c.classList.remove("selected"));
+    card.classList.add("selected");
+    drawDesign();
+    showPage("editor");
+  };
+});
+
+// Love letter
+function makeLetter() {
+  const name=document.getElementById("letterName").value || "My Love";
+  const message=document.getElementById("letterMessage").value;
+  const preview=document.getElementById("letterPreview");
+
+  preview.innerHTML="";
+
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.textContent="💌";
+
+  const heading=document.createElement("h2");
+  heading.textContent="To My Dearest "+name;
+
+  const text=document.createElement("p");
+  text.textContent=message;
+
+  const heart2=document.createElement("div");
+  heart2.className="heart";
+  heart2.textContent="❤️";
+
+  const footer=document.createElement("p");
+  footer.textContent="Forever Yours ❤️";
+
+  preview.append(heart,heading,text,heart2,footer);
+}
+
+document.getElementById("makeLetter").onclick=makeLetter;
+
+document.getElementById("shareLetter").onclick=()=>{
+  const name=document.getElementById("letterName").value || "My Love";
+  const message=document.getElementById("letterMessage").value;
+
+  window.open(
+    "https://wa.me/?text="+encodeURIComponent(
+      "💌 To "+name+"\n\n"+message+"\n\nForever Yours ❤️"
+    ),
+    "_blank"
+  );
+};
+
+// Navigation
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===id);
+  });
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.onclick=()=>showPage(button.dataset.page);
+});
+
+// Gallery storage
+try {
+  savedDesigns=JSON.parse(localStorage.getItem("loveStudioGallery") || "[]");
+  if(!Array.isArray(savedDesigns)) savedDesigns=[];
+} catch(error) {
+  savedDesigns=[];
+}
+
+document.getElementById("clearGallery").onclick=()=>{
+  if(confirm("Are you sure you want to delete all saved designs?")) {
+    savedDesigns=[];
+    localStorage.removeItem("loveStudioGallery");
+    renderGallery();
+  }
+};
+
+renderGallery();
+drawDesign();
+
+
+
+const developerQuotes = [
+    "My vision is to turn beautiful memories into timeless moments that distance can never erase.",
+
+    "Technology is powerful, but its greatest purpose is bringing hearts closer together.",
+
+    "Every photograph has a story, and every love story deserves a beautiful place to live.",
+
+    "My dream is to build a platform where creativity meets emotion, and memories become everlasting.",
+
+    "The future belongs to those who use technology to create something meaningful.",
+
+    "I am not just building a photo editor; I am building a home for memories, love and creativity.",
+
+    "Great things begin with a simple idea, determination and the courage to create.",
+
+    "My journey does not end with this project. This is only the beginning of a greater vision."
+];
+
+let quoteIndex = 0;
+
+function nextDeveloperQuote() {
+    quoteIndex = (quoteIndex + 1) % developerQuotes.length;
+
+    document.getElementById("developerQuote").textContent =
+        '"' + developerQuotes[quoteIndex] + '"';
+}
+
+
+/* ==========================================
+   LOVE STUDIO - DEVELOPER PROFILE JAVASCRIPT
+   DEVELOPER: MWABA
+========================================== */
+
+// Developer profile navigation
+// Your existing showPage() function handles this page.
+
+// Developer profile photograph upload
+const devPhotoUpload = document.getElementById("devPhotoUpload");
+
+if (devPhotoUpload) {
+
+    devPhotoUpload.addEventListener("change", function(event) {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            const avatar = document.getElementById("devAvatar");
+
+            avatar.innerHTML = "";
+
+            const image = document.createElement("img");
+
+            image.src = e.target.result;
+            image.alt = "Mwaba - LOVE STUDIO Developer";
+
+            avatar.appendChild(image);
+
+            // Save profile image locally in this browser
+            try {
+                localStorage.setItem(
+                    "loveStudioDeveloperPhoto",
+                    e.target.result
+                );
+            } catch(error) {
+                alert(
+                    "Image is too large for browser storage. " +
+                    "Your photograph is displayed but may not be saved."
+                );
+            }
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+// Restore developer photograph when website opens
+function restoreDeveloperPhoto() {
+
+    const avatar = document.getElementById("devAvatar");
+
+    if (!avatar) return;
+
+    const savedPhoto = localStorage.getItem(
+        "loveStudioDeveloperPhoto"
+    );
+
+    if (savedPhoto) {
+
+        const image = document.createElement("img");
+
+        image.src = savedPhoto;
+        image.alt = "Mwaba - Developer Profile";
+
+        avatar.innerHTML = "";
+        avatar.appendChild(image);
+
+    }
+}
+
+restoreDeveloperPhoto();
+
+
+</script>
+
+</body>
+</html>
